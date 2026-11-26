@@ -17,7 +17,7 @@ const Login: React.FC = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      const response = await axios.post('/api/auth/login', { email, password });
       login(response.data.token, response.data.user);
       navigate(response.data.user.role === 'admin' ? '/admin' : '/dashboard');
     } catch (err: any) {

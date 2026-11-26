@@ -16,7 +16,7 @@ const UserDashboard: React.FC = () => {
 
   const fetchStatus = useCallback(async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/attendance/today');
+      const response = await axios.get('/api/attendance/today');
       setStatus(response.data.log.status);
       setCurrentLog(response.data.log);
       setTimer(response.data.activeDurationMins * 60);
@@ -31,7 +31,7 @@ const UserDashboard: React.FC = () => {
 
   const fetchHistory = useCallback(async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/attendance/history');
+      const response = await axios.get('/api/attendance/history');
       setHistory(response.data);
     } catch (err) {
       console.error('Failed to fetch history');
@@ -55,7 +55,7 @@ const UserDashboard: React.FC = () => {
 
   const handlePunchIn = async () => {
     try {
-      await axios.post('http://localhost:5000/api/attendance/login');
+      await axios.post('/api/attendance/login');
       fetchStatus();
     } catch (err) {
       alert('Failed to punch in');
@@ -65,7 +65,7 @@ const UserDashboard: React.FC = () => {
   const handlePunchOut = async () => {
     if (!confirm('Are you sure you want to logout?')) return;
     try {
-      await axios.post('http://localhost:5000/api/attendance/logout');
+      await axios.post('/api/attendance/logout');
       fetchStatus();
       fetchHistory();
     } catch (err) {
@@ -75,7 +75,7 @@ const UserDashboard: React.FC = () => {
 
   const handleBreak = async (type: 'start' | 'end') => {
     try {
-      await axios.post(`http://localhost:5000/api/attendance/break/${type}`);
+      await axios.post(`/api/attendance/break/${type}`);
       fetchStatus();
     } catch (err) {
       alert(`Failed to ${type} break`);
@@ -85,7 +85,7 @@ const UserDashboard: React.FC = () => {
   const handleLeaveSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/leaves/apply', leaveData);
+      await axios.post('/api/leaves/apply', leaveData);
       alert('Leave application submitted!');
       setShowLeaveModal(false);
     } catch (err) {

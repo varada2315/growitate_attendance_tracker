@@ -1,0 +1,13 @@
+{
+  "name": "growitate-attendance-tracker",
+  "version": "1.0.0",
+  "description": "Full stack attendance tracker",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

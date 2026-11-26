@@ -16,9 +16,9 @@ const AdminDashboard: React.FC = () => {
     const fetchData = async () => {
       try {
         const [dashRes, leaveRes, analyticsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/admin/dashboard'),
-          axios.get('http://localhost:5000/api/admin/leaves'),
-          axios.get('http://localhost:5000/api/admin/analytics')
+          axios.get('/api/admin/dashboard'),
+          axios.get('/api/admin/leaves'),
+          axios.get('/api/admin/analytics')
         ]);
         setDashboardData(dashRes.data);
         setPendingLeaves(leaveRes.data);
@@ -34,7 +34,7 @@ const AdminDashboard: React.FC = () => {
 
   const handleLeaveAction = async (id: string, status: 'Approved' | 'Rejected') => {
     try {
-      await axios.put(`http://localhost:5000/api/admin/leaves/${id}`, { status });
+      await axios.put(`/api/admin/leaves/${id}`, { status });
       setPendingLeaves(prev => prev.filter(l => l._id !== id));
       // Refresh analytics if needed
     } catch (err) {
@@ -44,7 +44,7 @@ const AdminDashboard: React.FC = () => {
 
   const handleExport = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/export?range=previous_week', {
+      const response = await axios.get('/api/admin/export?range=previous_week', {
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));

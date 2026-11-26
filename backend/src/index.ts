@@ -6,7 +6,7 @@ import mongoose from 'mongoose';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 6789;
 
 import authRoutes from './routes/auth';
 import attendanceRoutes from './routes/attendance';
@@ -17,7 +17,8 @@ const allowedOrigins = [
   process.env.FRONTEND_URL,
   'http://localhost:8080',
   'http://localhost:4000',
-  'http://localhost:5173'
+  'http://localhost:5173',
+  'http://localhost:6788'
 ];
 
 app.use(cors({
@@ -58,3 +59,4 @@ connectDB().then(() => {
     console.log(`Server running on port ${PORT}`);
   });
 });
+

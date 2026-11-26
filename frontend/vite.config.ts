@@ -12,4 +12,15 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      port: 6788,
+      proxy: {
+        '/api': {
+          target: 'http://localhost:6789',
+          changeOrigin: true,
+        }
+      }
+    }
+  }
 });
